@@ -1,0 +1,42 @@
+/* Shared by the sections between the hero and the close (each section has its own sheet). The design language is the board: squares, a dark frame with
+   a lime hairline inlay, the lime last-move tint, a piece that lifts when touched, a thin move line with a dot. */
+
+/* ---------- shared: the board frame */
+.kframe { position: relative; padding: 11px; border-radius: 10px; background: #0F1F17; box-shadow: inset 0 1px 0 rgba(250, 248, 242, .06), 0 2.6rem 4.4rem -1.4rem rgba(2, 14, 7, .62), 0 .8rem 1.4rem -.5rem rgba(2, 14, 7, .4); }
+.kframe::before { content: ""; position: absolute; inset: 5px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(198, 241, 53, .35); pointer-events: none; }
+
+/* ---------- the menu (under 1100 px): a sheet under the nav with the four section links */
+.nav-menu { display: none; width: max(42px, 2.6rem); height: max(42px, 2.6rem); padding: 0; border: 1px solid var(--dline2); border-radius: 999px; background: rgba(16, 38, 26, .35); color: var(--c1); cursor: pointer; place-items: center; }
+.nav-menu svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.nav-menu[aria-expanded=true] { background: var(--c1); color: var(--ink); }
+.nav-sheet { position: absolute; inset-inline: 0; top: 100%; z-index: 21; background: #0B1F15; color: var(--c1); box-shadow: 0 1.6rem 3rem -1rem rgba(0, 0, 0, .6), inset 0 1px 0 var(--dline); }
+.nav-sheet:not([hidden]) { animation: sheetin .28s var(--ease); }
+@keyframes sheetin { from { opacity: 0; transform: translateY(-.6rem); } }
+.nav-sheet-in { display: grid; padding: .6rem 1.25rem 1.4rem; }
+.nav-sheet-in a { display: flex; align-items: center; min-height: 3.2rem; border-bottom: 1px solid var(--dline); font-family: var(--display); font-size: 1.6rem; letter-spacing: -.015em; text-decoration: none; color: var(--c1); }
+.nav-sheet-in a::after { content: ""; margin-inline-start: auto; width: 7px; height: 7px; border-top: 1.5px solid var(--lime); border-inline-end: 1.5px solid var(--lime); transform: rotate(45deg); }
+[dir=rtl] .nav-sheet-in a::after { transform: rotate(-45deg); }
+.nav-sheet-in .pill { justify-self: start; }
+.nav-sheet-btns { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.2rem; }
+.pill.nav-outline { border-color: rgba(250, 248, 242, .7); color: var(--c1); background: transparent; }
+@media (max-width: 1100px) { .nav-menu { display: grid; } }
+@media (min-width: 1101px) { .nav-sheet { display: none; } }
+
+/* Hebrew in mono: no extra letter-spacing (moves, PGN and numbers in dir=ltr keep it) */
+[lang=he] .mono:not([dir=ltr]) { letter-spacing: 0; }
+
+/* ======================================================= 5. the photo mosaic (kept in voices) */
+.gl-mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr 1fr 1.25fr; grid-template-areas: "wide wide screen" "wide wide setup" "mat tables street"; gap: 6px; aspect-ratio: 4 / 3; }
+.gl-mosaic .ph { position: relative; min-height: 0; }
+.g-wide { grid-area: wide; } .g-screen { grid-area: screen; } .g-setup { grid-area: setup; } .g-mat { grid-area: mat; } .g-tables { grid-area: tables; } .g-street { grid-area: street; }
+.gl-mosaic .ph img { filter: saturate(.9) contrast(1.04); transition: filter .45s ease; }
+.gl-mosaic .ph::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #10261A; mix-blend-mode: multiply; opacity: .06; transition: opacity .45s ease; }
+.gl-mosaic .ph:hover img { filter: none; }
+.gl-mosaic .ph:hover::before { opacity: 0; }
+.gl-credit { margin-top: .8rem; text-align: end; color: var(--i2); text-transform: none; letter-spacing: .02em; }
+
+/* ======================================================= narrower */
+
+@media (max-width: 760px) {
+  .gl-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1.15fr 1fr 1fr 1fr; grid-template-areas: "wide wide" "screen street" "setup street" "mat tables"; aspect-ratio: 3 / 4.4; }
+}

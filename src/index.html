@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>Keelo Chess · Your Board, Our Technology (draft)</title>
+<link rel="icon" type="image/webp" href="../media/k-mark.webp">
+<style>/*FONTS*/</style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="hof.css">
+<link rel="stylesheet" href="can.css">
+<link rel="stylesheet" href="voices.css">
+<link rel="stylesheet" href="hall.css">
+<link rel="stylesheet" href="how.css">
+</head>
+<body>
+<div class="strip"><div class="wrap"><span data-i18n="strip"></span></div></div>
+
+<header class="nav" data-art>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="../media/logo-white.webp" alt="Keelo Chess" width="560" height="283"></a>
+    <nav class="links" aria-label="Main">
+      <a href="#community" data-i18n="nav_community"></a>
+      <a href="#can" data-i18n="nav_can"></a>
+      <a href="#how" data-i18n="nav_how"></a>
+      <a href="#hall" data-i18n="nav_tournaments"></a>
+      <button type="button" class="linkish" data-toast data-i18n="nav_login"></button>
+    </nav>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Language" data-aria="a_lang">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang="he" aria-pressed="false" lang="he">עב</button>
+      </div>
+      <button type="button" class="pill cream sm" data-toast data-i18n="btn_order"></button>
+      <button type="button" class="nav-menu" aria-expanded="false" aria-controls="nav-sheet" aria-label="Menu" data-aria="a_menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></svg></button>
+    </div>
+  </div>
+  <div class="nav-sheet" id="nav-sheet" hidden>
+    <nav class="wrap nav-sheet-in" aria-label="Sections">
+      <a href="#community" data-i18n="nav_community"></a>
+      <a href="#can" data-i18n="nav_can"></a>
+      <a href="#how" data-i18n="nav_how"></a>
+      <a href="#hall" data-i18n="nav_tournaments"></a>
+      <span class="nav-sheet-btns"><button type="button" class="pill cream" data-toast data-i18n="btn_order"></button><button type="button" class="pill nav-outline" data-toast data-i18n="btn_demo"></button></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top" data-art aria-labelledby="h1">
+  <canvas class="world" aria-hidden="true"></canvas>
+  <canvas class="bokeh" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="rails" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow mono" data-i18n="eyebrow"></p>
+      <h1 id="h1" class="display h1-two"><span class="h1a"></span> <span class="h1b"></span></h1>
+      <p class="sub" data-i18n="sub"></p>
+      <div class="ctas">
+        <button type="button" class="pill cream" data-toast data-i18n="btn_order"></button>
+        <button type="button" class="pill ghost" data-toast data-i18n="btn_demo"></button>
+      </div>
+      <p class="presale mono"><span data-i18n="presale"></span><i aria-hidden="true"></i><span data-i18n="presale_delivery"></span></p>
+      <p class="terms" data-i18n="presale_terms"></p>
+    </div>
+
+    <div class="scene-wrap">
+    <div class="scene" id="scene">
+      <ul class="ichips">
+        <li class="ichip" data-at="cam"><b data-i18n="chip_cam_t"></b><span data-i18n="chip_cam_d"></span></li>
+        <li class="ichip" data-at="clock"><b data-i18n="chip_clock_t"></b><span data-i18n="chip_clock_d"></span></li>
+        <li class="ichip" data-at="phone"><b data-i18n="chip_stream_t"></b><span data-i18n="chip_stream_d"></span></li>
+      </ul>
+      <div class="board-slot">
+        <div class="board3d" id="board3d"></div>
+      </div>
+      <div class="meter"><span class="meter-lab mono" data-i18n="meter_label"></span><div class="meter-host"></div></div>
+      <div class="pieces" aria-hidden="true"></div>
+      <svg class="hud" aria-hidden="true"></svg>
+      <svg class="chain-svg" aria-hidden="true"><path class="link"/><g class="leads"></g></svg>
+      <div class="clock-slot" aria-hidden="true"></div>
+      <div class="phone" role="img" aria-label="The game in the Keelo app" data-aria="a_app">
+        <div class="ph-screen" aria-hidden="true">
+          <i class="ph-pill"></i>
+          <div class="ph-bar"><svg viewBox="0 0 18 14"><path d="M1 2h16M1 7h16M1 12h16"/></svg><img src="../media/k-mark.webp" alt="" width="160" height="168"></div>
+          <p class="ph-title"><span data-i18n="demo_event"></span> · <span data-i18n="round_board"></span></p>
+          <div class="ph-cam"><div class="ph-cam-in"><svg class="diagram ph-camboard" viewBox="0 0 8 8"></svg></div><img class="ph-logo" src="../media/logo-white.webp" alt="" width="560" height="283"><span class="ph-live"><i></i><span data-i18n="live_word"></span></span></div>
+          <svg class="diagram ph-board" viewBox="0 0 8 8"></svg>
+          <div class="ph-moves"><ol class="ph-list" dir="ltr"></ol></div>
+          <div class="ph-sheet"><span class="ph-mate" data-i18n="eval_mate"></span><span class="ph-win"><b data-i18n="app_win_w"></b><span class="ph-score" dir="ltr">1–0</span></span><span class="ph-saved-t" data-i18n="app_saved"></span><span class="ph-saved"><i></i><span dir="ltr">board-1.pgn</span></span></div>
+        </div>
+      </div>
+      <div class="mchips" aria-hidden="true"></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="wrap hero-bar">
+    <p class="caption mono"><span data-i18n="demo"></span> <span data-i18n="caption"></span></p>
+    <div class="tape" role="group" aria-label="The moves of the game" data-aria="a_tape" dir="ltr">
+      <button type="button" class="ctl play" data-act="play" aria-label="Pause" aria-pressed="true"><svg viewBox="0 0 20 20"><path class="i-pause" d="M7.5 5v10M12.5 5v10"/><path class="i-play" d="M7 4.8v10.4l8-5.2z"/></svg></button>
+      <div class="tape-win" aria-hidden="true"><div class="tape-in"></div><div class="tape-track"><i class="bead"></i></div></div>
+    </div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+</section>
+
+<section class="sec hof" id="community" aria-labelledby="cm-h">
+  <div class="hof-lawn" aria-hidden="true"><i class="hof-stripes"></i><i class="hof-light"></i><i class="hof-grain"></i></div>
+  <div class="wrap">
+    <div class="hof-head">
+      <h2 id="cm-h" class="display hof-stmt"></h2>
+      <div class="hof-side">
+        <p class="hof-p" data-i18n="comm_p"></p>
+        <div class="hof-apps">
+          <a class="pill cream hof-store" data-store="ios" data-label="ios" href="https://apps.apple.com/il/app/keelo-chess/id6763722537" target="_blank" rel="noopener noreferrer"><span data-i18n="ios"></span><span class="hof-rate" dir="ltr"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.8L10 14.8l-5.1 2.8 1.1-5.8-4.3-4 5.8-.7z"/></svg><b></b></span><svg class="hof-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          <a class="pill hof-outline hof-store" data-store="android" data-label="android" href="https://play.google.com/store/apps/details?id=com.elokehila.app" target="_blank" rel="noopener noreferrer"><span data-i18n="android"></span><span class="hof-rate" dir="ltr"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.8L10 14.8l-5.1 2.8 1.1-5.8-4.3-4 5.8-.7z"/></svg><b></b></span><svg class="hof-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <ul class="hof-stats">
+      <li><span class="display hof-num" data-fact="players" dir="ltr">0</span><span class="hof-lab" data-i18n="stat_players"></span></li>
+      <li><span class="display hof-num" data-fact="clubs" dir="ltr">0</span><span class="hof-lab" data-i18n="stat_clubs"></span></li>
+      <li><span class="display hof-num" data-fact="tournaments" dir="ltr">0</span><span class="hof-lab" data-i18n="stat_tournaments"></span></li>
+    </ul>
+    <p class="mono hof-asof" data-i18n="stats_asof"></p>
+    <div class="hof-title">
+      <h3 class="display hof-h" data-i18n="hof_h"></h3>
+      <p class="hof-sub" data-i18n="hof_sub"></p>
+    </div>
+    <div class="kframe hof-frame">
+      <div class="hof-board" role="group" data-aria="hof_h" aria-label="Hall of fame"></div>
+      <div class="hof-stage" role="group" data-aria="a_video" aria-label="Video player">
+        <div class="hof-card" aria-live="off"></div>
+        <div class="hof-video">
+          <div class="hof-poster" aria-hidden="true"><i></i></div>
+          <p class="display hof-vtitle"></p>
+          <button type="button" class="hof-play" aria-label="Watch"><span class="hof-pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="mono" data-i18n="vid_watch"></span></button>
+          <span class="hof-prog" aria-hidden="true"><i></i></span>
+          <p class="hof-soon" role="status"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="M2.5 8h15M2.5 12h15M6 4.5v3.5M10 4.5v3.5M14 4.5v3.5M6 12v3.5M10 12v3.5M14 12v3.5"/></svg><span data-i18n="vid_soon"></span></p>
+        </div>
+        <div class="hof-next">
+          <p class="mono hof-pick" data-i18n="vid_pick"></p>
+          <div class="hof-nexts"></div>
+        </div>
+        <button type="button" class="hof-back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg><span data-i18n="vid_back"></span></button>
+      </div>
+    </div>
+    <p class="mono hof-demo"><i aria-hidden="true"></i><span data-i18n="hof_demo"></span></p>
+  </div>
+</section>
+
+<section class="sec can" id="can" aria-labelledby="can-h">
+  <div class="wrap">
+    <h2 id="can-h" class="display can-h" data-i18n="can_h"></h2>
+    <div class="kframe can-rank">
+      <a class="can-card" href="#community" data-ill="people"><span class="can-ill" aria-hidden="true"></span><span class="can-txt"><span class="display can-t" data-i18n="can1_t"></span><span class="can-d" data-i18n="can1_d"></span></span><span class="can-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+      <a class="can-card" href="#how" data-ill="stream"><span class="can-ill" aria-hidden="true"></span><span class="can-txt"><span class="display can-t" data-i18n="can2_t"></span><span class="can-d" data-i18n="can2_d"></span></span><span class="can-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+      <a class="can-card" href="#how" data-ill="clock"><span class="can-ill" aria-hidden="true"></span><span class="can-txt"><span class="display can-t" data-i18n="can3_t"></span><span class="can-d" data-i18n="can3_d"></span></span><span class="can-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+      <a class="can-card" href="#hall" data-ill="club"><span class="can-ill" aria-hidden="true"></span><span class="can-txt"><span class="display can-t" data-i18n="can4_t"></span><span class="can-d" data-i18n="can4_d"></span></span><span class="can-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec hx" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <header class="hx-head">
+      <h2 id="how-h" class="display h2" data-i18n="how_h"></h2>
+      <p class="lede hx-sub" data-i18n="how_sub"></p>
+    </header>
+    <div class="hx-grid">
+      <article class="hx-t hx-t1" data-opt="clock" aria-labelledby="hx-h1">
+        <div class="hx-txt"><span class="hx-n" aria-hidden="true">1</span><h3 id="hx-h1" class="display hx-tt" data-i18n="hw1_t"></h3><p class="hx-d" data-i18n="hw1_d"></p></div>
+        <div class="hx-pic"><svg class="hx-plan" viewBox="0 0 300 236" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+        <div class="hx-sw" role="group" data-aria="hw1_t"><button type="button" data-opt="clock" aria-pressed="true" data-i18n="hw_opt_clock"></button><button type="button" data-opt="phone" aria-pressed="false" data-i18n="hw_opt_phone"></button></div>
+      </article>
+      <article class="hx-t hx-t2" aria-labelledby="hx-h2">
+        <div class="hx-txt"><span class="hx-n" aria-hidden="true">2</span><h3 id="hx-h2" class="display hx-tt" data-i18n="hw2_t"></h3><p class="hx-d" data-i18n="hw2_d"></p></div>
+        <div class="hx-det">
+          <figure class="hx-frame"><img src="../media/broadcast-frame.webp" width="864" height="485" alt="" data-alt="alt_broadcast"><svg class="hx-ov" viewBox="0 0 864 485" preserveAspectRatio="none" aria-hidden="true"></svg></figure>
+          <div class="hx-res"><svg class="hx-dig" viewBox="0 0 8 8" aria-hidden="true"></svg><p class="hx-fen" dir="ltr" aria-hidden="true"></p></div>
+          <div class="hx-rail" role="group" data-aria="hw2_t"></div>
+          <p class="hx-cap hx-mono" data-i18n="det_cap"></p>
+        </div>
+      </article>
+      <article class="hx-t hx-t3" aria-labelledby="hx-h3">
+        <div class="hx-txt"><span class="hx-n" aria-hidden="true">3</span><h3 id="hx-h3" class="display hx-tt" data-i18n="hw3_t"></h3><p class="hx-d" data-i18n="hw3_d"></p></div>
+        <div class="hx-pic">
+          <div class="hx-phone" role="img" data-aria="app_cap" dir="ltr">
+            <svg class="hx-air" viewBox="0 0 240 140" aria-hidden="true"><path style="--o:1.00" d="M94 140A26 26 0 0 1 146 140"/><path style="--o:0.87" d="M74 140A46 46 0 0 1 166 140"/><path style="--o:0.74" d="M54 140A66 66 0 0 1 186 140"/><path style="--o:0.61" d="M34 140A86 86 0 0 1 206 140"/><path style="--o:0.48" d="M14 140A106 106 0 0 1 226 140"/><path style="--o:0.35" d="M-6 140A126 126 0 0 1 246 140"/><path class="w" style="--k:0" d="M94 140A26 26 0 0 1 146 140"/><path class="w" style="--k:1" d="M74 140A46 46 0 0 1 166 140"/><path class="w" style="--k:2" d="M54 140A66 66 0 0 1 186 140"/><path class="w" style="--k:3" d="M34 140A86 86 0 0 1 206 140"/><path class="w" style="--k:4" d="M14 140A106 106 0 0 1 226 140"/><path class="w" style="--k:5" d="M-6 140A126 126 0 0 1 246 140"/></svg>
+            <div class="hx-scr" aria-hidden="true">
+              <i class="hx-pill"></i>
+              <div class="hx-bar"><svg viewBox="0 0 20 20"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><img class="hx-kmark" alt="Keelo Chess" width="160" height="168"></div>
+              <p class="hx-ttl" data-i18n="round_board"></p>
+              <div class="hx-cam"><img src="../media/app-cam.webp" width="603" height="338" alt="" data-alt="alt_app_cam"><span class="hx-live"><i></i><span data-i18n="live_word"></span></span></div>
+              <svg class="hx-app-bd" viewBox="0 0 8 8"></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="hx-t hx-t4" aria-labelledby="hx-h4">
+        <div class="hx-txt"><span class="hx-n" aria-hidden="true">4</span><h3 id="hx-h4" class="display hx-tt" data-i18n="hw4_t"></h3><p class="hx-d" data-i18n="hw4_d"></p></div>
+        <div class="hx-rec">
+          <svg class="hx-bd" viewBox="0 0 8 8" aria-hidden="true"></svg>
+          <div class="hx-sheet" dir="ltr">
+            <span class="hx-file hx-mono"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>board-1.pgn</span>
+            <pre class="hx-tags hx-mono"></pre>
+            <div class="hx-mv hx-mono"><table><tbody></tbody></table></div>
+          </div>
+          <div class="hx-gr">
+            <div class="hx-gr-h"><span class="hx-mono" data-i18n="meter_label"></span><span class="hx-mono hx-eng" data-i18n="eval_engine"></span></div>
+            <div class="hx-graph" role="img" data-aria="meter_label" dir="ltr"><svg viewBox="0 0 330 64" preserveAspectRatio="none" aria-hidden="true"></svg><i class="hx-cur"></i><i class="hx-dot"></i><span class="hx-val" aria-hidden="true"><i></i><span></span></span></div>
+            <input class="hx-tape" type="range" min="0" max="33" step="1" value="0" data-aria="a_tape" dir="ltr">
+          </div>
+          <div class="hx-ft"><button type="button" class="hx-btn" data-toast data-i18n="copy_pgn"></button><button type="button" class="hx-btn ln" data-toast>Lichess</button><button type="button" class="hx-btn ln" data-toast>Chess.com</button><span class="hx-note hx-mono" data-i18n="demo"></span></div>
+        </div>
+      </article>
+      <article class="hx-t hx-t5" aria-labelledby="hx-h5">
+        <div class="hx-txt"><span class="hx-n" aria-hidden="true">5</span><h3 id="hx-h5" class="display hx-tt" data-i18n="hw5_t"></h3><p class="hx-d" data-i18n="hw5_d"></p></div>
+        <div class="hx-bo"></div>
+      </article>
+      <article class="hx-t hx-tc" aria-labelledby="hx-hc">
+        <div class="hx-txt"><h3 id="hx-hc" class="display hx-tt" data-i18n="hw_clock_t"></h3><p class="hx-d" data-i18n="hw_clock_d"></p></div>
+        <div class="hx-pic"><div class="hx-ck" dir="ltr"><img src="../media/clock-final.webp" width="840" height="552" alt="" data-alt="alt_clock_final"></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="hall" class="sec hv" aria-labelledby="hall-h">
+  <div class="wrap">
+    <header class="sec-head hv-head">
+      <h2 id="hall-h" class="display h2" data-i18n="hall_h"></h2>
+      <p class="lede" data-i18n="hall_sub"></p>
+    </header>
+    <div class="hv-screen">
+      <div class="hv-bar">
+        <div class="hv-id"><span class="hv-wm" role="img" aria-label="Keelo Chess"></span><b class="hv-ev" data-hv="demo_event"></b></div>
+        <div class="hv-boxes">
+          <span class="hv-box hv-round" data-hv="hall_round"></span>
+          <span class="hv-box hv-done"></span>
+          <span class="hv-box hv-ends"><span class="hv-el" data-hv="bo_ends"></span><b class="hv-clock" dir="ltr">25:00</b></span>
+        </div>
+      </div>
+      <div class="hv-latest"><span class="hv-lab mono" data-hv="bo_latest"></span><ol class="hv-chips"></ol></div>
+      <div class="hv-wall"></div>
+      <div class="hv-panels">
+        <div class="hv-panel hv-pair"><h3 class="hv-ph" data-hv="bo_pairings"></h3><ol class="hv-prows"></ol></div>
+        <div class="hv-panel hv-stand"><h3 class="hv-ph" data-hv="bo_standings"></h3><ol class="hv-srows"></ol></div>
+      </div>
+    </div>
+    <p class="mono hv-note"><i aria-hidden="true"></i><span data-hv="hall_demo"></span></p>
+  </div>
+</section>
+
+<section class="sec vc" id="voices" aria-labelledby="vc-h">
+  <div class="wrap vc-grid">
+    <div class="vc-copy">
+      <h2 id="vc-h" class="display h2 vc-h" data-i18n="voices_h"></h2>
+      <p class="mono vc-rate-h" data-i18n="rate_h"></p>
+      <ul class="vc-rates"></ul>
+      <p class="mono vc-asof" data-i18n="rating_asof"></p>
+      <div class="vc-quotes" tabindex="0" role="group" data-aria="voices_h" aria-label="What players say"><div class="vc-col"></div><div class="vc-col vc-col2"></div></div>
+    </div>
+    <figure class="gl-fig">
+      <div class="gl-mosaic">
+        <span class="ph g-wide"><img src="../media/hall-wide.webp" alt="" data-alt="alt_hall_wide" width="1400" height="824"></span>
+        <span class="ph g-screen"><img src="../media/hall-screen.webp" alt="" data-alt="alt_hall_screen" width="1160" height="700"></span>
+        <span class="ph g-setup"><img src="../media/setup.webp" alt="" data-alt="alt_setup" width="1000" height="1000"></span>
+        <span class="ph g-mat"><img src="../media/mat.webp" alt="" data-alt="alt_mat" width="1000" height="747"></span>
+        <span class="ph g-tables"><img src="../media/tables.webp" alt="" data-alt="alt_tables" width="1000" height="680"></span>
+        <span class="ph g-street"><img src="../media/street.webp" alt="" data-alt="alt_street" width="900" height="928"></span>
+      </div>
+      <figcaption class="mono gl-credit" data-i18n="photos_credit"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec close" data-art aria-labelledby="close-h">
+  <canvas class="world" aria-hidden="true"></canvas>
+  <canvas class="bokeh" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="rails" aria-hidden="true"></div>
+  <div class="wrap close-grid">
+    <div class="close-copy">
+      <h2 id="close-h" class="display big" data-i18n="close_h"></h2>
+      <p class="close-p" data-i18n="close_p"></p>
+      <div class="ctas">
+        <button type="button" class="pill cream" data-toast data-i18n="btn_order"></button>
+        <button type="button" class="pill ghost" data-toast data-i18n="btn_demo"></button>
+      </div>
+      <p class="presale mono"><span data-i18n="presale"></span><i aria-hidden="true"></i><span data-i18n="presale_delivery"></span></p>
+      <p class="terms" data-i18n="presale_terms"></p>
+    </div>
+    <div class="scene scene-close m1 m2" id="scene-close" aria-hidden="true">
+      <div class="board-slot"><div class="board3d" id="board3d-close"></div></div>
+      <div class="pieces"></div>
+      <div class="close-clock"></div>
+      <svg class="hud"></svg>
+    </div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img class="foot-logo" src="../media/logo-white.webp" alt="Keelo Chess" width="560" height="283">
+    <span>© 2026 Keelo Chess</span>
+    <a class="foot-link" href="https://apps.apple.com/il/app/keelo-chess/id6763722537" target="_blank" rel="noopener noreferrer" data-i18n="ios"></a>
+    <a class="foot-link" href="https://play.google.com/store/apps/details?id=com.elokehila.app" target="_blank" rel="noopener noreferrer" data-i18n="android"></a>
+    <span data-i18n="credit"></span>
+  </div>
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="i18n.js"></script>
+<script src="players.js"></script>
+<script src="facts.js"></script>
+<script src="evals.js"></script>
+<script src="detect-data.js"></script>
+<script src="ui.js"></script>
+<script src="pieces.js"></script>
+<script src="chess.js"></script>
+<script src="wood.js"></script>
+<script src="world.js"></script>
+<script src="clock.js"></script>
+<script src="board.js"></script>
+<script src="phone.js"></script>
+<script src="tape.js"></script>
+<script src="hero.js"></script>
+<script src="community.js"></script>
+<script src="can.js"></script>
+<script src="voices.js"></script>
+<script src="hall.js"></script>
+<script src="how.js"></script>
+<script src="sections.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* Version 3: voices. The real store ratings, a marked blank for Google, and two columns of quote cards that drift
+   upwards. Every card is an empty slot until Keelo sends real, approved quotes. The photo mosaic stays (sections.css). */
+.vc { --focus: var(--green); background: var(--cream); }
+.vc-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4.5rem; align-items: start; }
+.vc-h { font-size: clamp(2.3rem, 3.6vw, 3.9rem); }
+.vc-rate-h { margin-top: 2.2rem; color: var(--i2); text-transform: none; letter-spacing: .03em; }
+.vc-rates { margin-top: .8rem; border-top: 1px solid var(--line); }
+.vc-rate { display: grid; grid-template-columns: minmax(7.5rem, auto) auto auto minmax(0, 1fr); align-items: center; column-gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.vc-src { font-size: 1.02rem; font-weight: 450; }
+.vc-stars { display: block; width: 6.4rem; height: 1.2rem; color: #147A3D; }
+.vc-stars path { stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+.vc-sf path { fill: currentColor; }
+.vc-stars.empty { color: rgba(14, 26, 19, .45); }
+.vc-starsw { display: inline-flex; }
+.vc-score { font-size: 1.6rem; line-height: 1; letter-spacing: -.01em; }
+.vc-count { color: var(--i2); text-transform: none; letter-spacing: .02em; }
+.vc-blank .vc-tocome { grid-column: 3 / -1; justify-self: start; padding: .3rem .7rem; border-radius: 999px; border: 1.5px dashed rgba(14, 26, 19, .45); color: var(--i1); text-transform: none; letter-spacing: .02em; }
+.vc-asof { margin-top: .8rem; color: var(--i2); text-transform: none; letter-spacing: .02em; }
+
+/* floating quotes: two columns, the second slower and offset; each column holds its cards twice and moves by one run */
+.vc-quotes { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .9rem; height: 30rem; margin-top: 2.6rem; overflow: hidden; border-radius: 6px; -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
+.vc-quotes:focus-visible { outline-offset: -2px; -webkit-mask-image: none; mask-image: none; }
+.vc-col { animation: vcup 64s linear infinite; animation-play-state: paused; will-change: transform; }
+.vc-col2 { animation-duration: 86s; animation-delay: -31s; }
+.vc.on-screen .vc-col { animation-play-state: running; }
+.vc.on-screen .vc-quotes:hover .vc-col, .vc.on-screen .vc-quotes:focus-within .vc-col { animation-play-state: paused; }
+@keyframes vcup { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.vc-q { position: relative; margin: 0 0 .9rem; padding: 1.05rem 1.1rem 1rem; border-radius: 14px; overflow: hidden; }
+.vc-q.slot { border: 1.5px dashed rgba(14, 26, 19, .34); background: repeating-linear-gradient(135deg, rgba(14, 26, 19, .028) 0 6px, transparent 6px 13px); }
+.vc-q.real { border: 1.5px solid rgba(14, 26, 19, .22); background: #FFFDF7; }
+.vc-mark { position: absolute; top: -.6rem; inset-inline-end: .6rem; font-family: var(--display); font-size: 5.6rem; line-height: 1; color: rgba(20, 122, 61, .16); pointer-events: none; }
+.vc-role { color: var(--i2); text-transform: none; letter-spacing: .03em; }
+.vc-q .vc-stars { width: 5.4rem; height: 1rem; margin: .55rem 0 .7rem; }
+.vc-text { font-size: 1.22rem; line-height: 1.22; letter-spacing: -.01em; color: var(--i2); }
+.vc-q.real .vc-text { color: var(--ink); }
+.vc-name { margin-top: .6rem; font-weight: 500; }
+.vc-tag { display: inline-block; margin-top: .8rem; padding: .22rem .55rem; border-radius: 999px; border: 1px dashed rgba(14, 26, 19, .4); color: var(--i1); text-transform: none; letter-spacing: .02em; }
+[lang=he] .vc .mono:not([dir=ltr]) { letter-spacing: 0; }
+.vc .gl-fig { align-self: center; }
+
+@media (max-width: 1100px) {
+  .vc-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+}
+@media (max-width: 760px) {
+  .vc { padding-block: 4.5rem; }
+  .vc-quotes { grid-template-columns: minmax(0, 1fr); height: 22rem; }
+  .vc-col2 { display: none; }
+  .vc-rate { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: .35rem; }
+  .vc-rate .vc-count { grid-column: 1 / -1; }
+  .vc-blank .vc-tocome { grid-column: 1 / -1; }
+}

@@ -1,0 +1,119 @@
+/* Version 3: "With Keelo I can". Four cards in one rank of the board; each carries a small line illustration in its
+   own two colours plus lime: ivory on emerald squares, ink on board-ivory squares. 1.5 px lines. */
+.can { --focus: var(--green); background: var(--cream); padding-block: 7rem; }
+.can-h { font-size: clamp(2.5rem, 4.6vw, 4.8rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 370; margin-bottom: 2.8rem; max-width: 16ch; }
+[lang=he] .can-h { letter-spacing: -.01em; }
+.can-rank { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.can-rank::after { content: ""; position: absolute; inset: 11px; border-radius: 3px; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.can-card { position: relative; display: flex; flex-direction: column; min-height: 26rem; padding: 1.3rem 1.5rem 1.6rem; text-decoration: none; overflow: hidden; outline: none; }
+.can-card.dk { background: #17573A; color: var(--c1); --sqA: #1E6B47; --sqB: #124A30; --ring: #FAF8F2; --panel: rgba(4, 22, 12, .28); }
+.can-card.lt { background: #F1EAD6; color: var(--ink); --sqA: #FBF7EC; --sqB: #DCCFAE; --ring: #17573A; --panel: rgba(255, 253, 247, .7); }
+.can-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(18, 74, 48, 0) 40%, #124A30); }
+.can-card.lt::after { background: linear-gradient(rgba(230, 220, 194, 0) 40%, #E6DCC2); }
+.can-card::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(198, 241, 53, .38); opacity: 0; transition: opacity .25s ease; }
+.can-card.dk::before { background: rgba(198, 241, 53, .26); }
+.can-card:hover::before, .can-card:focus-visible::before { opacity: 1; }
+.can-card:focus-visible { z-index: 2; box-shadow: inset 0 0 0 3px var(--lime), inset 0 0 0 5px #0B1F15; }
+.can-card.lt:focus-visible { box-shadow: inset 0 0 0 3px #147A3D, inset 0 0 0 5px #F1EAD6; }
+.can-card > span { position: relative; z-index: 2; }
+.can-ill { --illh: 14rem; flex: none; height: var(--illh); display: grid; place-items: center; margin-bottom: 1.3rem; }
+.can-txt { display: grid; gap: .5rem; align-content: start; padding-inline-end: 3.2rem; }
+.can-t { font-size: 1.6rem; line-height: 1.08; letter-spacing: -.02em; font-weight: 400; }
+.can-d { font-size: 1rem; line-height: 1.42; }
+.can-card.dk .can-d { color: rgba(250, 248, 242, .9); }
+.can-card.lt .can-d { color: rgba(14, 26, 19, .78); }
+.can-go { position: absolute !important; inset-inline-end: 1.3rem; bottom: 1.5rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1px currentColor; transition: background .25s, color .25s, box-shadow .25s; }
+.can-go svg { width: max(15px, .95rem); height: max(15px, .95rem); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+[dir=rtl] .can-go svg { transform: scaleX(-1); }
+.can-card:hover .can-go, .can-card:focus-visible .can-go { background: var(--lime); color: #1F3D08; box-shadow: none; }
+.can-ill svg { overflow: visible; }
+
+/* 1. people moving like pieces */
+.ill-people .pp-board { position: relative; width: min(100%, calc(var(--illh) * 1.25)); aspect-ratio: 5 / 4; }
+.pp-sqs { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1.5px currentColor; }
+.pp-sqs i { display: block; background: var(--sqA); transition: background .4s; }
+.pp-sqs i.b { background: var(--sqB); }
+.pp-sqs i.t.on { background: rgba(198, 241, 53, .8); }
+.pp-pc { position: absolute; width: 20%; height: 25%; display: grid; place-items: center; transition: none; }
+.pp-pc .av { width: 74%; height: auto; aspect-ratio: 1; box-shadow: 0 0 0 1.5px var(--ring), 0 .3rem .5rem -.2rem rgba(0, 0, 0, .45); }
+.pp-board { transition: opacity .35s ease; }
+.pp-board.out { opacity: 0; }
+
+/* 2. the broadcast card, small */
+.st-card { width: 100%; max-width: 19rem; display: grid; gap: .55rem; padding: .65rem; border-radius: 10px; background: var(--panel); box-shadow: inset 0 0 0 1.5px currentColor; }
+.st-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.st-live { display: inline-flex; align-items: center; gap: .35rem; padding: .22rem .5rem; border-radius: 999px; background: var(--lime); color: #0B1F15; font-size: 11px; font-weight: 600; letter-spacing: .06em; line-height: 1; }
+.st-live b { font-weight: 600; }
+.st-live i { width: 6px; height: 6px; border-radius: 50%; background: #0B1F15; }
+.st-file { display: inline-flex; align-items: center; gap: .3rem; font-size: 11px; text-transform: none; letter-spacing: .02em; }
+.st-file svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.st-body { display: grid; grid-template-columns: 52% minmax(0, 1fr); gap: .6rem; align-items: start; }
+.st-board { display: block; width: 100%; aspect-ratio: 1; border-radius: 3px; overflow: hidden; }
+.st-board .lt { fill: #EAE7D8; } .st-board .dk { fill: #8DA488; }
+.st-board .hl rect { fill: rgba(198, 241, 53, .7); }
+.st-board .tr path { stroke: #0B1F15; stroke-width: .07; stroke-linecap: round; } .st-board .tr circle { fill: #0B1F15; }
+.st-board .pw, .st-board .pb { --ho: .3; }
+.st-pgn { display: block; font-size: 11.5px; line-height: 1.55; text-transform: none; letter-spacing: 0; text-align: left; word-break: normal; }
+.st-cur { display: inline-block; width: .5em; height: 1em; margin-inline-start: .15em; vertical-align: -.15em; background: var(--lime); }
+
+/* 3. the clock: the hero's K.Clock in miniature (clock.js and hero.css untouched; only what the miniature needs) */
+.ill-mclock { position: relative; align-self: stretch; justify-self: stretch; }
+.mc-slot { position: absolute; right: 0; bottom: 2%; width: 62%; aspect-ratio: 520 / 400; }
+.mc-slot .clock { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.mc-slot .clock .kt, .mc-slot .clock .lm { display: none; }  /* key labels and the middle screen's text would render under 11 px */
+.mc-slot .clock .mc-midscr { fill: #1D271E; }
+.mc-slot .clock .cast { opacity: .7; }
+.mc-slot .clock[data-run=w] .pad-w, .mc-slot .clock[data-run=b] .pad-b { transform: translateY(-14px); }
+.mc-over { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mc-over * { vector-effect: non-scaling-stroke; }
+.mc-corner rect { stroke: none; }
+.mc-corner .a { fill: currentColor; fill-opacity: .12; }
+.mc-corner .b { fill: currentColor; fill-opacity: .32; }
+.mc-edge { fill: none; stroke: currentColor; stroke-opacity: .6; stroke-width: 1.5; }
+.mc-rays path { fill: none; stroke: var(--lime); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 3 4; }
+.can-card.lt .mc-rays path { stroke: #147A3D; }
+.mc-axis, .mc-mid50 { fill: none; stroke: currentColor; stroke-opacity: .45; stroke-width: 1.5; }
+.mc-mid50 { stroke-dasharray: 2 3; }
+.mc-ev { fill: none; stroke: var(--lime); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.can-card.lt .mc-ev { stroke: #147A3D; }
+.mc-evd { fill: var(--lime); }
+.can-card.lt .mc-evd { fill: #147A3D; }
+
+/* 4. a club running itself */
+.ill-club svg { width: 100%; height: 100%; max-width: 19rem; }
+.ill-club svg * { vector-effect: non-scaling-stroke; }
+.ill-club path, .ill-club rect, .ill-club circle { stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cl-sheet { fill: var(--panel) !important; }
+.cl-head { stroke-width: 3 !important; }
+.cl-rule { stroke-opacity: .4; }
+.cl-dot { fill: var(--lime) !important; stroke: none !important; }
+.cl-n { fill: currentColor !important; fill-opacity: .2; stroke: none !important; transition: fill-opacity .3s; }
+.cl-row.done .cl-n { fill-opacity: .5; }
+.cl-no { stroke-opacity: .6; }
+.cl-box { stroke-opacity: .5; }
+.cl-res { font-family: var(--mono); font-size: 8.5px; font-weight: 600; fill: currentColor; stroke: none; opacity: 0; transition: opacity .3s; }
+.cl-row.done .cl-res { opacity: 1; }
+.cl-tick { stroke: #147A3D !important; stroke-width: 2 !important; stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .35s ease; }
+.can-card.dk .cl-tick { stroke: var(--lime) !important; }
+.cl-row.done .cl-tick { stroke-dashoffset: 0; }
+.cl-fill { fill: var(--lime) !important; stroke: none !important; }
+.rm .pp-board, .rm .cl-n, .rm .cl-res, .rm .cl-tick { transition: none; }
+
+@media (max-width: 1100px) {
+  .can-rank { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .can { padding-block: 4.5rem; }
+  .can-h { margin-bottom: 1.8rem; }
+  .can-card { min-height: 0; padding: 1rem .9rem 3.8rem; }
+  .can-ill { --illh: 8.5rem; margin-bottom: .9rem; }
+  .can-txt { padding-inline-end: 0; gap: .3rem; }
+  .can-t { font-size: 1.15rem; }
+  .can-d { font-size: .82rem; line-height: 1.35; }
+  .can-go { width: 2.4rem; height: 2.4rem; bottom: .9rem; inset-inline-end: .9rem; }
+  .st-card { padding: .45rem; gap: .35rem; }
+  .st-body { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .st-board { width: calc(var(--illh) - 3.2rem); }
+  .st-pgn { display: none; }
+  .st-file { display: none; }
+}

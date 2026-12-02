@@ -1,0 +1,335 @@
+/* Keelo home page, version 3: the hero and the close (owned by the hero's builder; style.css holds the rest).
+   The place is a park table by a lake; one chain runs board -> clock -> phone; the move tape below. */
+
+/* ---------------- hero: base ---------------- */
+.hero { --hz: 40%; position: relative; min-height: calc(100svh - 2.2rem); background: radial-gradient(ellipse 60% 60% at 62% 40%, #3b3a26 0%, #22261a 45%, #0b120c 100%); color: var(--c1); overflow: hidden; display: flex; flex-direction: column; isolation: isolate; }
+.hero .world, .close .world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.hero.no-gl .world, .close.no-gl .world { display: none; }
+/* the copy stays readable: a forest scrim behind the copy column that fades towards the scene, and a dark top band for the nav */
+.scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(10, 30, 19, .94) 0, rgba(10, 30, 19, .86) 20%, rgba(10, 30, 19, .45) 32%, rgba(10, 30, 19, 0) 42%), linear-gradient(180deg, rgba(8, 22, 14, .8) 0, rgba(8, 22, 14, .45) 3.5rem, rgba(8, 22, 14, 0) 6.5rem); }
+[dir=rtl] .scrim { background: linear-gradient(270deg, rgba(10, 30, 19, .94) 0, rgba(10, 30, 19, .86) 20%, rgba(10, 30, 19, .45) 32%, rgba(10, 30, 19, 0) 42%), linear-gradient(180deg, rgba(8, 22, 14, .8) 0, rgba(8, 22, 14, .45) 3.5rem, rgba(8, 22, 14, 0) 6.5rem); }
+.vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 95% 90% at 60% 50%, transparent 70%, rgba(4, 10, 6, .28) 100%); }
+.grain { position: absolute; inset: 0; z-index: 40; pointer-events: none; background-image: var(--grain); background-size: 128px; opacity: .05; mix-blend-mode: overlay; }
+/* the park behind the table: shown above the table's far edge (--hz, from the layout), fading below it */
+.hero .bokeh, .close .bokeh { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+@keyframes drift { from { transform: scale(1.02) translate3d(-.5%, .2%, 0); } to { transform: scale(1.05) translate3d(.6%, -.4%, 0); } }
+
+.hero-grid { --copyw: min(26rem, 26vw); position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, var(--copyw)) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding: 5rem 1.25rem 0; }
+.hero-copy { padding-bottom: 1rem; }
+.eyebrow { color: var(--c2); margin-bottom: 1.6rem; display: flex; align-items: center; gap: .7rem; }
+.sec-head .eyebrow { margin-bottom: 1.3rem; }
+.hero .eyebrow::before { content: ""; width: 1.6rem; height: 1px; background: var(--lime); }
+/* the headline: two phrases, broken after the comma, never inside one */
+h1.display { font-size: clamp(2.4rem, calc(var(--copyw, 26rem) / 6.5), 5.2rem); line-height: 1.04; letter-spacing: -.03em; font-weight: 380; }
+.h1-two .h1a, .h1-two .h1b { display: block; white-space: nowrap; }
+.h1-two .h1b { color: #DDF5A2; }
+[lang=he] h1.display { letter-spacing: -.01em; }
+.sub { margin-top: 1.4rem; max-width: min(25rem, 100%); font-size: 1.1rem; color: var(--c2); line-height: 1.5; }
+.ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.presale { margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; color: var(--c1); text-transform: none; letter-spacing: .02em; }
+.presale span:first-child { color: var(--lime); }
+.presale i { width: 4px; height: 4px; border-radius: 50%; background: var(--c3); }
+.terms { margin-top: .35rem; font-size: max(11.5px, .72rem); color: var(--c2); }
+
+/* ---------------- the scene ---------------- */
+/* sized from the space it has: --ah height available, --chh the information chips' row, then the phone (--pw),
+   the clock's body (--clw) and the board (--bw) share the width. Columns: meter, board, clock, phone. */
+.scene-wrap { container-type: inline-size; min-width: 0; }
+.scene { --ah: max(26rem, calc(100svh - 16.5rem)); --chh: 5.4rem; --oh: calc(var(--ah) - var(--chh)); --g: 1rem; --mw: 1.8rem;
+  --pw: min(17cqw, calc(var(--oh) * .47), 22rem); --clw: min(32cqw, 40rem);
+  --bw: min(calc(100cqw - var(--mw) - var(--clw) - var(--pw) - 3 * var(--g) - .6rem), var(--oh), 64rem); --cu: calc(var(--clw) / 470);
+  position: relative; display: grid; grid-template-columns: var(--mw) var(--bw) var(--clw) var(--pw); grid-template-rows: var(--chh) auto; column-gap: var(--g); justify-content: end; align-items: center; }
+.board-slot { grid-row: 2; grid-column: 2; position: relative; width: var(--bw); height: calc(var(--bw) * .9); }
+.board-slot::before { content: ""; position: absolute; left: 6%; right: -7%; top: 26%; bottom: -12%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 4, 2, .7), rgba(0, 4, 2, .32) 62%, rgba(0, 4, 2, 0)); filter: blur(calc(var(--bw) * .03)); }
+.board-slot::after { content: ""; position: absolute; left: .5%; right: -2.4%; bottom: -1.6%; height: 5.5%; border-radius: 40%; background: rgba(0, 3, 1, .82); filter: blur(5px); }
+.board3d { position: absolute; left: 0; top: calc(var(--bw) * -.02); width: calc(var(--bw) * 2); height: calc(var(--bw) * 2); transform: translate(-25%, -30%) scale(.5) perspective(calc(var(--bw) * 6)) rotateY(4deg) rotateX(26.5deg); transform-origin: 50% 60%; transform-style: preserve-3d; border-radius: 10px; z-index: 1; }
+.board3d .wood { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 10px; display: block; }
+/* the slab: a thick front face (bevel highlight on top, darker underside line) and the side faces */
+.board3d .edge { position: absolute; left: 0; right: 0; top: 100%; height: calc(var(--bw) * .22); transform-origin: 50% 0; transform: rotateX(-90deg); background: linear-gradient(180deg, #4E7A5E 0, #2B4C38 5%, #213D2D 22%, #162D20 60%, #0C1A12 90%, #020604 100%); border-radius: 0 0 9px 9px; box-shadow: inset 0 3px 0 rgba(232, 250, 220, .42), inset 0 -4px 0 rgba(0, 0, 0, .75); backface-visibility: hidden; }
+.board3d .edge::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .012) 0 2px, rgba(0, 0, 0, .02) 2px 5px); }
+.board3d .edge-l, .board3d .edge-r { position: absolute; top: 0; bottom: 0; width: calc(var(--bw) * .2); }
+/* the side face on the yaw side (left; the right one is turned away), drawn as a steep chamfer so it reads */
+.board3d .edge-l { right: 100%; transform-origin: 100% 50%; transform: rotateY(-62deg); background: linear-gradient(90deg, #050B07, #0E1C14 45%, #1F3A2B 92%, #3A5C46); border-radius: 9px 0 0 9px; }
+.board3d .edge-r { display: none; }
+/* light: the lamp's pool on the surface, far ranks a little darker and cooler, a slow sheen */
+.board3d .boardlight { position: absolute; inset: 0; border-radius: 10px; pointer-events: none; background: radial-gradient(ellipse 54% 50% at 44% 46%, rgba(255, 226, 170, .17), rgba(255, 226, 170, 0) 75%), linear-gradient(180deg, rgba(10, 22, 44, .16) 0%, rgba(10, 22, 44, .05) 45%, rgba(10, 22, 44, 0) 70%), radial-gradient(ellipse 74% 74% at 50% 46%, rgba(0, 0, 0, 0) 52%, rgba(0, 10, 4, .34) 100%), linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, 0) 30%); }
+.board3d .boardlight::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, rgba(255, 244, 220, 0) 38%, rgba(255, 244, 220, .08) 48%, rgba(255, 244, 220, 0) 58%) 0 0 / 260% 100% no-repeat; animation: sheen 38s ease-in-out infinite alternate; }
+@keyframes sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+/* the camera's scan band: once across the board from the camera's side when the mate is seen */
+.board3d .scan { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; pointer-events: none; }
+.board3d .scan::before { content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: 26%; background: linear-gradient(90deg, rgba(198, 241, 53, 0), rgba(198, 241, 53, .4) 65%, rgba(226, 255, 140, .85) 92%, rgba(198, 241, 53, 0)); opacity: 0; }
+.scan .board3d .scan::before { animation: scan .6s cubic-bezier(.45, 0, .4, 1) both; }
+[dir=rtl] .scan .board3d .scan::before { animation-name: scan-r; }
+@keyframes scan { 0% { opacity: 1; transform: translateX(0); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateX(-560%); } }
+@keyframes scan-r { 0% { opacity: 1; transform: translateX(-560%) scaleX(-1); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateX(0) scaleX(-1); } }
+/* the board is laid out at 2x and scaled to half: 28 px here renders at 14 px near, 11 px or more on the far rank */
+.coords span { position: absolute; font-family: var(--mono); font-size: max(calc(var(--bw) * .046), 28px); color: rgba(250, 248, 242, .65); line-height: 1; }
+.coords .cf { bottom: 1.45%; transform: translateX(-50%); }
+.coords .cr { left: 2.05%; transform: translateY(-50%); }
+.anchors { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.anchors i, .anchors b { position: absolute; display: block; }
+.anchors b { width: 0; height: 0; }
+.trace { position: absolute; overflow: visible; pointer-events: none; }
+.trace .to, .trace .fr { fill: rgba(198, 241, 53, .38); }
+.trace .fr { fill: rgba(198, 241, 53, .2); }
+.trace .under { stroke: rgba(4, 16, 8, .25); stroke-width: .07; stroke-linecap: round; fill: none; }
+.trace .line { stroke: var(--lime); stroke-width: .04; stroke-linecap: round; fill: none; }
+.trace .from { fill: rgba(4, 16, 8, .4); stroke: var(--lime); stroke-width: .035; }
+.trace .ticks { fill: none; stroke: var(--lime); stroke-width: .04; }
+.trace .sec .line, .trace .sec .ticks { opacity: .7; }
+.trace .draw .line, .trace .draw .under { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw .45s .5s var(--ease) forwards; }
+.trace .draw .ticks, .trace .draw .to, .trace .draw .fr, .trace .draw .from { opacity: 0; animation: fadein .35s .62s ease forwards; }
+.trace .chk { fill: rgba(242, 180, 60, .18); stroke: #F2B43C; stroke-width: .06; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fadein { to { opacity: 1; } }
+/* the mate overlay, revealed in order by the scene's m1..m7 classes: m1 the king (glow, frame), m2 the guard lines
+   and the flight squares (hatched over the whole square, the cross in the top-left quarter) */
+.tr-mate > * { opacity: 0; transition: opacity .45s ease; }
+.tr-mate .m-glow { transition-duration: .7s; }
+.tr-mate .m-king { fill: rgba(255, 107, 74, .3); stroke: #FF6B4A; stroke-width: .05; }
+.tr-mate .m-line { fill: none; stroke: var(--lime); stroke-width: .045; stroke-linecap: round; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 1; transition: stroke-dashoffset .5s var(--ease); }
+.tr-mate .m-line1 { transition-delay: .15s; }
+.tr-mate .m-dot { fill: var(--lime); }
+.tr-mate .m-ht { fill: rgba(198, 241, 53, .12); }
+.tr-mate .m-xb { fill: rgba(6, 16, 10, .72); }
+.tr-mate .m-x { fill: none; stroke: var(--lime); stroke-width: .045; stroke-linecap: round; }
+.tr-mate .m-hx, .tr-mate .m-ht, .tr-mate .m-xb, .tr-mate .m-x { transition-delay: .25s; }
+.m1 .tr-mate .m-glow, .m1 .tr-mate .m-king { opacity: 1; }
+.m2 .tr-mate > * { opacity: 1; }
+.m2 .tr-mate .m-hx { opacity: .42; }
+.m2 .tr-mate .m-line { stroke-dashoffset: 0; }
+.m2 .tr-move .line, .m2 .tr-move .under, .m2 .tr-move .from, .m2 .tr-move .ticks, .m2 .tr-move .fr { visibility: hidden; }
+
+.pieces { position: absolute; inset: 0; pointer-events: none; z-index: 3; transition: opacity .4s ease, filter .5s ease; }
+.pc { position: absolute; left: 0; top: 0; width: var(--w0); height: calc(var(--w0) * 1.2); transform-origin: 0 0; transition: transform .6s var(--ease), opacity .35s ease .32s; }
+.pc svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* a faint reflection on the square: flipped, about 28 % of the piece's height, fading out */
+.pc svg.rf { transform-origin: 50% 97.2%; transform: scaleY(-.6); opacity: .1; -webkit-mask-image: linear-gradient(0deg, transparent 2.6%, #000 2.8%, transparent 50%); mask-image: linear-gradient(0deg, transparent 2.6%, #000 2.8%, transparent 50%); }
+/* the cast shadow, long and in one direction for every piece (away from the lamp, like the table shadows) */
+.pc .sh { position: absolute; left: 38%; top: 86%; width: 112%; height: 15%; transform: rotate(7deg); transform-origin: 10% 50%; border-radius: 50%; background: radial-gradient(ellipse closest-side at 30% 50%, rgba(0, 6, 2, .56), rgba(0, 6, 2, .26) 55%, rgba(0, 6, 2, 0)); }
+.pc .ao { position: absolute; left: 50%; top: 90.5%; width: 62%; height: 8%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 4, 1, .64), rgba(0, 4, 1, 0)); }
+.pc.gone { opacity: 0; }
+.snap .pc, .fading .pc { transition: none !important; }
+.pc.lift svg:not(.rf) { animation: lift .6s var(--ease); }
+.pc.lift .sh { animation: liftsh .6s var(--ease); }
+@keyframes lift { 50% { transform: translateY(-6%); } }
+@keyframes liftsh { 50% { opacity: .5; transform: rotate(7deg) scale(.84); } }
+.pw { --pa: #F4ECDA; --pb: #C9B696; --pc: #FFFDF6; --pl: #2A2118; --ho: .42; }
+.pb { --pa: #2A2522; --pb: #121010; --pc: #9A8877; --pl: #050404; --ho: .24; }
+.o path { fill: var(--pl); stroke: var(--pl); stroke-width: 3.4; stroke-linejoin: round; }
+.s path { fill: var(--pb); }
+.b path { fill: var(--pa); }
+.h path { fill: var(--pc); opacity: var(--ho, .35); }
+.fc ellipse { fill: var(--pc); opacity: .7; }
+.pb .fc ellipse { opacity: .5; }
+.spec { opacity: .55; }
+.pb .spec { opacity: .32; }
+.ln path { fill: none; stroke: var(--pb); stroke-width: 1.4; stroke-linecap: round; }
+.cut { fill: none; stroke: var(--pl); stroke-width: 2.4; stroke-linecap: round; }
+.dt ellipse { fill: var(--pl); }
+
+.hud { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 4; transition: opacity .4s ease; }
+.hud .brk { fill: none; stroke: var(--lime); stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; transition: d .3s var(--ease); }
+/* the camera's view: strong dashed lines from the lens to the board's corners, marching slowly, and a faint cone */
+.hud .cone { fill: rgba(198, 241, 53, .11); stroke: none; }
+.hud .frustum { fill: none; stroke: rgba(198, 241, 53, .85); stroke-width: 2; stroke-dasharray: 7 6; stroke-linecap: round; animation: march 1.6s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -26; } }
+.hero:not(.is-playing) .hud .frustum, .hero:not(.is-playing) .chain-svg .link { animation-play-state: paused; }
+.hud .view, .hud .pulse { display: none; }
+@keyframes pulse { 50% { opacity: .35; } }
+.tag-live { display: inline-flex; align-items: center; gap: .45rem; padding: .32rem .62rem; border-radius: 999px; background: var(--forest); color: var(--lime); line-height: 1; }
+.live-tag i, .tag-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); flex: none; animation: pulse 2.4s ease-in-out infinite; }
+.resetting .pieces, .resetting .hud, .resetting .trace, .resetting .mchip { opacity: 0 !important; transition: opacity .4s ease; }
+
+/* the meter: who is winning, against the board's outer side, in the board's frame style */
+.meter { position: absolute; z-index: 5; width: .9rem; display: block; }
+.meter-lab { position: absolute; bottom: calc(100% + .55rem); inset-inline-start: 0; white-space: nowrap; color: var(--c2); font-size: max(11px, .62rem); letter-spacing: .06em; }
+.meter-host { position: absolute; inset: 0; }
+.meter .evbar.ev-v { height: 100%; gap: .45rem; }
+.meter .ev-track { border-radius: 4px; background: #121A15; box-shadow: 0 0 0 2px #0F1F17, 0 0 0 3px rgba(198, 241, 53, .28), 0 6px 14px -4px rgba(0, 0, 0, .6); }
+.meter .ev-w { background: linear-gradient(90deg, #FFFDF6, #E9E2CE); }
+.meter .ev-mid { height: 1px; background: var(--lime); opacity: .9; }
+.meter .ev-lab { position: absolute; top: calc(100% + .45rem); left: 50%; translate: -50% 0; display: inline-flex; align-items: center; gap: .3rem; color: var(--c1); font-size: max(11.5px, .74rem); }
+.meter .ev-disc { width: .55rem; height: .55rem; border-radius: 50%; background: #F4ECDA; box-shadow: inset 0 0 0 1px #2A2118; }
+.meter .lead-b .ev-disc { background: #2A2522; box-shadow: inset 0 0 0 1px rgba(250, 248, 242, .6); }
+
+/* the clock: its body fills the slot; the camera arm rises above it (the svg overflows upwards) */
+.clock-slot { grid-row: 2; grid-column: 3; position: relative; z-index: 6; width: var(--clw); height: calc(var(--cu) * 252); }
+.clock-slot .clock, .close-clock .clock { position: absolute; left: calc(var(--cu) * -34); top: calc(var(--cu) * -130); width: calc(var(--cu) * 520); height: calc(var(--cu) * 400); display: block; overflow: visible; }
+.clock .seg-off { fill: rgba(29, 39, 30, .045); }
+.clock .seg-on { fill: #1D271E; }
+.clock .lm { font-family: var(--mono); font-weight: 700; font-size: 22px; fill: #1D271E; letter-spacing: .02em; }
+.clock .lm.long { font-size: 17.4px; letter-spacing: 0; }
+.clock .lm.big { font-size: 34px; }
+.clock .kt { font-family: var(--text); font-size: 16px; fill: #F4F6EF; font-weight: 500; }
+.clock .pad { transition: transform .25s var(--ease); }
+.clock[data-run=w] .pad-w, .clock[data-run=b] .pad-b { transform: translateY(-6px); }
+.clock .lens-flash { opacity: 0; }
+.scan .clock .lens-flash { animation: lensflash .7s ease-out both; }
+@keyframes lensflash { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+/* the clock is a real product: never mirrored; only its camera arm turns towards the board */
+.clock .arm { transform-box: view-box; transform-origin: 312px 0; }
+.clock .cast { transform-box: view-box; transform-origin: 269px 0; }
+[dir=rtl] .hero .clock .arm { transform: scaleX(-1); }
+.close .clock .arm { transform: scaleX(-1); }
+[dir=rtl] .close .clock .arm { transform: none; }
+[dir=rtl] .hero .clock .cast { transform: scaleX(-1); }
+
+/* the dotted link from the camera to the phone, the leaders of the information chips */
+.chain-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 7; }
+.chain-svg.off .link { display: none; }
+.chain-svg .link { fill: none; stroke: rgba(198, 241, 53, .62); stroke-width: 1.6; stroke-dasharray: 2 6; stroke-linecap: round; animation: march 1.6s linear infinite; }
+.chain-svg .leads path { fill: none; stroke: rgba(250, 248, 242, .5); stroke-width: 1; }
+.chain-svg .leads circle { fill: rgba(10, 30, 19, .9); stroke: var(--lime); stroke-width: 1.4; }
+/* the move chips travelling the link */
+.mchips { position: absolute; inset: 0; pointer-events: none; z-index: 9; }
+.mchip { direction: ltr; unicode-bidi: isolate; position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .6rem; border-radius: 999px; background: rgba(10, 30, 19, .96); color: var(--c1); white-space: nowrap; line-height: 1; text-transform: none; letter-spacing: .01em; font-size: max(11.5px, .78rem); box-shadow: inset 0 0 0 1px rgba(198, 241, 53, .7), 0 .5rem 1rem -.4rem rgba(0, 0, 0, .7); opacity: 0; will-change: transform, opacity; }
+.mchip b { color: var(--c3); font-weight: 500; }
+.tape-in .fg.pw, .mchip .fg.pw { --pa: #F4ECDA; --pb: #C9B696; --pc: #FFFDF6; --pl: #0E1A13; }
+.tape-in .fg.pb, .mchip .fg.pb { --pa: #232A25; --pb: #151A16; --pc: #556158; --pl: #DCE3D6; }
+.mchip .fg, .tape .fg { width: 1.05em; height: 1.26em; overflow: visible; vertical-align: -.24em; margin-inline-end: .05em; }
+.mchip.landed { box-shadow: inset 0 0 0 1px rgba(198, 241, 53, .45), 0 .4rem .8rem -.4rem rgba(0, 0, 0, .6); }
+
+/* the three information chips, always visible, above their objects */
+.ichips { grid-row: 1; grid-column: 1 / -1; align-self: stretch; position: relative; list-style: none; margin: 0; padding: 0; z-index: 8; }
+.ichip { position: absolute; top: 0; left: 0; width: min(15rem, 30cqw); display: grid; gap: .2rem; padding: .55rem .8rem .6rem 1.5rem; border-radius: 12px; background: rgba(10, 30, 19, .93); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgba(250, 248, 242, .14); color: var(--c1); }
+[dir=rtl] .ichip { padding: .55rem 1.5rem .6rem .8rem; }
+.ichip::before { content: ""; position: absolute; top: .9rem; inset-inline-start: .7rem; width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(198, 241, 53, .18); }
+.ichip b { font-size: .82rem; font-weight: 500; line-height: 1.2; }
+.ichip span { font-size: max(11.5px, .76rem); line-height: 1.3; color: rgba(250, 248, 242, .8); }
+
+/* the phone: the game in the Keelo app. Body #0C1210, radius 14 % of its width, 3 % bezel, screen radius 11 %. */
+.phone { grid-row: 2; grid-column: 4; position: relative; z-index: 6; width: var(--pw); font-size: calc(var(--pw) / 16); aspect-ratio: 16 / 32.6; padding: 3%; border-radius: 14% / 6.9%; background: linear-gradient(160deg, #26302B, #0C1210 40%, #070A09); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), inset 0 0 0 2px #050706, 14px 18px 26px -10px rgba(0, 0, 0, .7), 4px 4px 6px -2px rgba(0, 0, 0, .6); }
+[dir=rtl] .phone { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), inset 0 0 0 2px #050706, -14px 18px 26px -10px rgba(0, 0, 0, .7), -4px 4px 6px -2px rgba(0, 0, 0, .6); }
+.ph-screen { position: relative; height: 100%; overflow: hidden; border-radius: 11.4% / 5.6%; background: #FBF9F0; color: #1B2420; display: flex; flex-direction: column; padding: 1.15em .55em .4em; }
+.ph-pill { position: absolute; top: .38em; left: 50%; width: 3.6em; height: .62em; margin-left: -1.8em; border-radius: 1em; background: #0C1210; }
+.ph-bar { display: flex; align-items: center; justify-content: space-between; height: 2em; flex: none; padding-inline: .2em; }
+.ph-bar svg { width: 1.2em; height: 1em; fill: none; stroke: #1B2420; stroke-width: 1.8; stroke-linecap: round; }
+.ph-bar img { width: 1.55em; height: auto; display: block; }
+.ph-title { flex: none; font-size: max(11px, .66em); line-height: 1.25; color: #7E8680; margin: .1em .2em .35em; }
+.ph-cam { position: relative; flex: none; height: 6.6em; border-radius: .8em; overflow: hidden; background: linear-gradient(170deg, #8F6A47, #6B4C32 55%, #4C3524); }
+.ph-cam-in { position: absolute; left: 12%; right: 12%; top: -6%; bottom: -18%; perspective: 18em; }
+.ph-camboard { width: 100%; height: auto; transform: rotateX(38deg) scale(.95); transform-origin: 50% 70%; box-shadow: 0 0 0 .25em #2B2119; }
+.ph-cam .diagram .lt { fill: #F0E5CC; } .ph-cam .diagram .dk { fill: #2E2A24; }
+.ph-cam .hl-sq { fill: rgba(241, 222, 143, .6); }
+.ph-camboard { overflow: visible; }
+.ph-logo { position: absolute; left: .45em; top: .35em; width: 3.4em; height: auto; opacity: .95; }
+.ph-live { position: absolute; right: .45em; top: .4em; display: inline-flex; align-items: center; gap: .25em; padding: .12em .4em; border-radius: 1em; background: rgba(10, 14, 12, .6); color: #fff; font-family: var(--mono); font-size: max(11px, .6em); line-height: 1.2; }
+.ph-live i { width: .4em; height: .4em; border-radius: 50%; background: #FF5A45; }
+.ph-board { flex: none; width: 100%; height: auto; margin-top: .5em; border-radius: .25em; }
+.phone .diagram .lt { fill: #EAE7D8; } .phone .diagram .dk { fill: #8DA488; }
+.phone .ph-board .hl rect { fill: #F1DE8F; }
+.phone .diagram .pw, .phone .diagram .pb { --ho: .3; }
+.ph-moves { position: relative; flex: 1 1 auto; min-height: 0; margin-top: .45em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 .9em); mask-image: linear-gradient(180deg, transparent 0, #000 .9em); }
+.ph-list { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: max(11px, .82em); line-height: 1.6; transition: transform .45s var(--ease); }
+.ph-list li { display: grid; grid-template-columns: 2.4em 1fr 1fr; padding-inline: .2em; }
+.ph-list .n { color: #9AA19B; }
+.ph-list .m { font-weight: 600; }
+.ph-list .m.new { background: var(--lime); border-radius: .25em; padding-inline: .2em; justify-self: start; }
+.ph-sheet { position: absolute; left: 0; right: 0; bottom: 0; display: grid; justify-items: center; gap: .25em; padding: .9em .6em 1em; background: #FFFFFF; border-radius: 1.1em 1.1em 0 0; box-shadow: 0 -.4em 1.2em rgba(0, 0, 0, .18); transform: translateY(105%); transition: transform .5s var(--ease); }
+.phone.done .ph-sheet { transform: none; }
+.ph-mate { font-family: var(--mono); font-size: max(11px, .68em); letter-spacing: .08em; text-transform: uppercase; color: #B23A1E; }
+.ph-win { display: inline-flex; align-items: baseline; gap: .45em; }
+.ph-win b { font-size: max(11.5px, 1.05em); font-weight: 600; }
+.ph-score { font-family: var(--display); font-size: 2em; line-height: 1; letter-spacing: -.02em; }
+.ph-saved { display: inline-flex; align-items: center; gap: .35em; padding: .25em .6em; border-radius: 1em; background: var(--forest); color: var(--c1); font-family: var(--mono); font-size: max(11px, .62em); white-space: nowrap; }
+.ph-saved-t { font-size: max(11px, .66em); color: #5E6862; margin-top: .1em; }
+.ph-saved i { width: .42em; height: .42em; border-radius: 50%; background: var(--lime); }
+
+/* shared with the sections: the flat diagram and the small discs */
+.diagram { display: block; width: 100%; aspect-ratio: 1; border-radius: 3px; overflow: hidden; }
+.diagram .lt, .st-board .lt, .mini .lt { fill: var(--maple); }
+.diagram .dk, .st-board .dk, .mini .dk { fill: #A9805A; }
+.diagram .hl rect, .st-board .hl rect { fill: rgba(198, 241, 53, .55); }
+.diagram .tr path, .st-board .tr path { stroke: var(--forest); stroke-width: .07; stroke-linecap: round; }
+.diagram .tr circle, .st-board .tr circle { fill: var(--forest); }
+.chip { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; vertical-align: -.05em; }
+.chip.cw { background: #F1E8D6; box-shadow: inset 0 0 0 1px #34261A; }
+.chip.cb { background: #2E2723; box-shadow: inset 0 0 0 1px #060504; }
+
+/* ---------------- the move tape ---------------- */
+.hero-bar { position: relative; z-index: 6; padding: .7rem 1.25rem 1rem; display: grid; gap: .6rem; }
+.caption { color: var(--c2); text-transform: none; letter-spacing: .02em; }
+.caption span:first-child { color: var(--lime); text-transform: uppercase; letter-spacing: .06em; margin-inline-end: .4rem; }
+.tape { display: flex; align-items: center; gap: .8rem; padding: .45rem .6rem .45rem .45rem; border-radius: 999px; background: rgba(8, 22, 14, .86); box-shadow: inset 0 0 0 1px rgba(250, 248, 242, .1); }
+.ctl { width: 2.4rem; height: 2.4rem; min-width: 36px; min-height: 36px; flex: none; border-radius: 50%; border: 1px solid var(--dline2); background: var(--c1); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.ctl svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.ctl.play .i-play { fill: currentColor; stroke: none; }
+.ctl.play[aria-pressed=true] .i-play, .ctl.play[aria-pressed=false] .i-pause { display: none; }
+.tape-win { position: relative; flex: 1; min-width: 0; overflow: hidden; height: 2.6rem; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
+.tape-in { position: absolute; left: 0; top: .2rem; display: inline-flex; align-items: center; gap: .12rem; white-space: nowrap; font-family: var(--mono); font-size: max(12px, .82rem); letter-spacing: .01em; transition: transform .6s var(--ease); }
+.tape-in .tn { color: rgba(250, 248, 242, .3); padding-inline: .3rem .05rem; }
+.tape-in .tn.on { color: var(--c3); }
+.tape-in .tm { color: rgba(250, 248, 242, .35); padding: .26rem .42rem; border-radius: 999px; transition: background .35s ease, color .35s ease; }
+.tape-in .tm.on { color: var(--c1); }
+.tape-in .tm.cur { background: var(--lime); color: var(--ink); font-weight: 600; }
+.tape-in .tm.cur .fg { --pa: #0E1A13; --pb: #0E1A13; --pc: #3B4A40; --pl: #0E1A13; }
+.tape-in .tr { margin-inline-start: .5rem; padding: .26rem .55rem; border-radius: 999px; color: rgba(250, 248, 242, .35); box-shadow: inset 0 0 0 1px rgba(250, 248, 242, .2); }
+.tape-in .tr.on { color: var(--ink); background: var(--c1); box-shadow: none; }
+.tape-track { position: absolute; left: 0; right: 0; bottom: .25rem; height: 1px; background: rgba(250, 248, 242, .16); }
+.bead { position: absolute; left: -4px; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(198, 241, 53, .18), 0 0 10px rgba(198, 241, 53, .7); transition: transform .6s var(--ease); }
+
+/* RTL: the composition mirrors; the board, notation, clock, tape and app stay left-to-right */
+[lang=he] .mono { letter-spacing: .02em; }
+
+/* ---------------- the close ---------------- */
+.close { --hz: 30%; background: #0b120c; color: var(--c1); overflow: hidden; padding-block: 4.5rem; isolation: isolate; }
+.close .wrap { z-index: 2; }
+.close.no-gl { background: radial-gradient(ellipse 42% 60% at 66% 52%, #3b3a26 0%, #22261a 42%, #0b120c 100%); }
+.close-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 2rem; align-items: center; }
+.big { font-size: clamp(2.6rem, 4.8vw, 5.6rem); line-height: 1.03; letter-spacing: -.03em; max-width: 11ch; }
+[lang=he] .big { letter-spacing: -.01em; }
+.close-p { margin-top: 1.2rem; font-size: 1.14rem; color: var(--c2); max-width: 26rem; }
+.scene-close { --bw: min(38vw, 38rem, calc(100svh - 12rem)); --clw: calc(var(--bw) * .62); --cu: calc(var(--clw) / 470); display: block; justify-self: end; width: var(--bw); height: calc(var(--bw) * 1.05); }
+[dir=rtl] .scene-close { justify-self: start; }
+.scene-close .board-slot { width: var(--bw); height: calc(var(--bw) * .9); }
+/* room above the board for the park beyond the table's far edge */
+.close .scene-close { margin-top: 10rem; }
+.close-clock { position: absolute; z-index: 5; left: -46%; bottom: -2%; width: var(--clw); height: calc(var(--cu) * 252); pointer-events: none; }
+[dir=rtl] .close-clock { left: auto; right: -46%; }
+
+/* reduced motion: still frames */
+.rm .hero *, .rm .close * { animation: none !important; }
+
+/* ---------------- narrower ---------------- */
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: 1fr; padding-top: 5.4rem; gap: 1.2rem; }
+  .hero-copy { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2.4rem; align-items: end; }
+  .hero-copy .eyebrow { grid-column: 1 / -1; margin-bottom: 1rem; }
+  .hero-copy h1.display { grid-row: 2 / span 4; font-size: clamp(2.4rem, 5vw, 3.6rem); align-self: start; }
+  .hero-copy .sub, .hero-copy .ctas, .hero-copy .presale, .hero-copy .terms { grid-column: 2; }
+  .hero-copy .sub { margin-top: 0; font-size: 1rem; }
+  .hero-copy .ctas { margin-top: 1rem; }
+  .scene { --ah: max(26rem, calc(100svh - 25rem)); justify-content: center; }
+  .close-grid { grid-template-columns: 1fr; }
+  .scene-close { --bw: min(70vw, 30rem); justify-self: center; margin-top: 2rem; }
+  [dir=rtl] .scene-close { justify-self: center; }
+}
+@media (max-width: 760px) {
+  .hero-grid { padding-top: 5.4rem; gap: 1.4rem; }
+  .hero-copy { display: block; }
+  .hero-copy h1.display { font-size: clamp(2.3rem, 10.4vw, 3.4rem); }
+  .hero-copy .sub { margin-top: 1.2rem; }
+  .hero-copy .ctas { margin-top: 1.6rem; }
+  .scrim, [dir=rtl] .scrim { background: linear-gradient(180deg, rgba(8, 22, 14, .9) 0, rgba(8, 22, 14, .82) calc(var(--hz) - 13rem), rgba(8, 22, 14, 0) calc(var(--hz) - 8.5rem)); }
+  .close .scene-close { margin-top: 12rem; }
+  /* room for the park band (about 11rem) between the copy and the table's far edge above the clock's arm */
+  .hero .scene { margin-top: 9rem; }
+  /* order: the clock on top, the view lines down to the board, the board with its meter, the phone, the chips */
+  .hero .scene, [dir=rtl] .hero .scene { --clw: calc(100cqw * .92); --bw: calc(100cqw - 3.6rem); --pw: min(62cqw, 15rem); --chh: auto; grid-template-columns: 1fr; grid-template-rows: auto; justify-content: stretch; justify-items: center; column-gap: 0; row-gap: 0; }
+  .clock-slot { grid-row: 1; grid-column: 1; margin-top: calc(var(--cu) * 140); }
+  .hero .board-slot { grid-row: 2; grid-column: 1; margin-top: calc(var(--bw) * .2); margin-inline-start: 2.6rem; justify-self: start; }
+  .phone { grid-row: 3; grid-column: 1; margin-top: 2.4rem; }
+  .ichips { grid-row: 4; grid-column: 1; position: static; display: grid; gap: .6rem; width: 100%; margin-top: 2rem; }
+  .ichip { position: relative; width: auto; left: auto !important; top: auto !important; }
+  .hud .frustum { stroke-width: 2.2; }
+  .clock .lm { font-size: 24px; } .clock .lm.long { font-size: 20.4px; letter-spacing: -.045em; }
+  .hero .clock .kt { font-size: 21px; letter-spacing: -.01em; }
+  .close-clock, [dir=rtl] .close-clock { position: relative; left: auto; right: auto; bottom: auto; margin: calc(var(--cu) * 150) auto 0; }
+  .scene-close { --clw: calc(var(--bw) * .82); }
+  .scene-close { --bw: min(calc(100vw - 5.4rem), 30rem); height: auto; margin-bottom: 1rem; }
+}
+
+/* Hebrew: the copy is on the right, so the board's shadows fall to the left (away from it) */
+[dir=rtl] .hero .board-slot::before { left: -7%; right: 6%; }
+[dir=rtl] .hero .board-slot::after { left: -2.4%; right: .5%; }
